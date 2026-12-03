@@ -1,5 +1,5 @@
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-export const asset = (p: string) => `${BASE}${p}${p.startsWith("/illustrations/") ? "?v=blue2" : ""}`;
+export const asset = (p: string) => `${BASE}${p}${p.startsWith("/illustrations/") ? "?v=blue3" : ""}`;
 
 export const contact = {
   phone: "+91 99464 47766",
