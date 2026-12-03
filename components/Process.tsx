@@ -25,7 +25,7 @@ export function Process() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.45, delay: i * 0.05, ease: easeOut }}
-              className={`brut overflow-hidden transition-colors duration-500 ${on ? "bg-yellow" : "bg-gray"}`}
+              className={`brut overflow-hidden transition-colors duration-500 ${on ? "bg-blue text-white" : "bg-gray"}`}
             >
               <button
                 type="button"
@@ -50,7 +50,7 @@ export function Process() {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.35, ease: easeOut }}
                   >
-                    <div className="mx-7 border-t border-ink sm:mx-[60px]" />
+                    <div className="mx-7 border-t border-white/60 sm:mx-[60px]" />
                     <p className="px-7 pb-8 pt-6 text-[1.05rem] leading-snug sm:px-[60px] sm:pb-12 sm:text-lg">{step.text}</p>
                   </motion.div>
                 ) : null}

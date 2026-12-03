@@ -14,12 +14,12 @@
 }
 
 @theme {
-  --color-ink: #0a1628;
-  --color-ink-2: #13233a;
-  --color-gray: #f3f3f3;
-  --color-yellow: #fcb240;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #161616;
+  --color-gray: #f5f5f5;
+  --color-yellow: #2563eb;
   --color-sun: #fded10;
-  --color-blue: #3c71b8;
+  --color-blue: #2563eb;
   --color-sky: #54caf2;
   --color-leaf: #71ad43;
   --color-red: #e32527;
@@ -27,8 +27,8 @@
 }
 
 :root {
-  --bg: #0a1628;
-  --primary: #3c71b8;
+  --bg: #0a0a0a;
+  --primary: #2563eb;
 }
 
 html {
@@ -38,7 +38,7 @@ html {
 body {
   margin: 0;
   background: #fff;
-  color: #0a1628;
+  color: #0a0a0a;
   font-family: var(--font-grotesk);
   -webkit-font-smoothing: antialiased;
 }
@@ -50,7 +50,7 @@ body {
   padding: 0 7px;
   border-radius: 7px;
   background: var(--color-yellow);
-  color: var(--color-ink);
+  color: #fff;
 }
 .tag-light {
   display: inline-block;

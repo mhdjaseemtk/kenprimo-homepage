@@ -1,2 +1,2 @@
-:HL["/kenprimo-homepage/_next/static/chunks/0-lwa6o0shdw3.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"Q5wOfYS0vnyl0_aLJSV7C"}
+:HL["/kenprimo-homepage/_next/static/chunks/04.ui5wfaep-k.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"q5KQFWgWv_c1qlGe840uw"}

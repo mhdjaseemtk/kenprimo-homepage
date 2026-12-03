@@ -42,7 +42,7 @@ export const services: {
   { top: "Web design &", bottom: "development", tone: "yellow", img: "/illustrations/card-pic2.png", items: ["Responsive Websites", "E-Commerce Websites", "Custom Web Applications", "Domain & Hosting"] },
   { top: "Social media", bottom: "marketing", tone: "ink", img: "/illustrations/card-pic3.png", items: ["Social Media Marketing", "Social Media Advertising", "Reputation Management", "Brand Marketing"] },
   { top: "Email marketing", bottom: "& automation", tone: "gray", img: "/illustrations/card-pic4.png", items: ["Email Campaigns", "Marketing Automation", "Lead Nurturing", "CRM Integration"] },
-  { top: "SEO &", bottom: "content", tone: "blue", img: "/illustrations/card-pic5.png", items: ["Search Engine Optimization", "Content Marketing", "Google Advertising", "Marketing Strategy"] },
+  { top: "SEO &", bottom: "content", tone: "gray", img: "/illustrations/card-pic5.png", items: ["Search Engine Optimization", "Content Marketing", "Google Advertising", "Marketing Strategy"] },
   { top: "Apps &", bottom: "AI solutions", tone: "ink", img: "/illustrations/card-pic6.png", items: ["Mobile App Development", "AI Solutions", "Analytics & Reporting", "Brand Management"] },
 ];
 

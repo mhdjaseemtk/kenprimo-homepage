@@ -50,7 +50,7 @@ export function LinkArrow({ href, label, inverted = false }: { href: string; lab
 export function Button({ href, children, variant = "dark" }: { href: string; children: ReactNode; variant?: "dark" | "light" | "outline" | "yellow" }) {
   const styles = {
     dark: "bg-ink text-white hover:bg-blue",
-    light: "bg-white text-ink hover:bg-yellow",
+    light: "bg-white text-ink hover:bg-blue hover:text-white",
     outline: "border border-ink text-ink hover:bg-ink hover:text-white",
     yellow: "bg-yellow text-ink hover:bg-white",
   }[variant];
@@ -68,7 +68,7 @@ export function ArrowBadge({ tone }: { tone: "dark" | "light" }) {
   return (
     <span
       className={`grid size-[41px] shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${
-        tone === "dark" ? "bg-ink text-yellow" : "bg-white text-ink"
+        tone === "dark" ? "bg-ink text-white group-hover:bg-blue" : "bg-white text-ink"
       }`}
     >
       <ArrowUpRight size={22} strokeWidth={2.4} />

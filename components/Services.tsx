@@ -6,7 +6,7 @@ import { ArrowBadge, Section, SectionTitle, easeOut } from "./ui";
 
 const toneBg: Record<Tone, string> = {
   gray: "bg-gray",
-  yellow: "bg-yellow",
+  yellow: "bg-blue text-white",
   ink: "bg-ink text-white",
   blue: "bg-blue text-white",
 };
@@ -20,7 +20,7 @@ export function Services() {
 
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
         {services.map((s, i) => {
-          const dark = s.tone === "ink" || s.tone === "blue";
+          const dark = s.tone === "ink" || s.tone === "blue" || s.tone === "yellow";
           return (
             <motion.a
               key={s.top}
@@ -40,7 +40,7 @@ export function Services() {
                 <ul className={`grid gap-1.5 text-[0.98rem] ${dark ? "text-white/80" : "text-ink/75"}`}>
                   {s.items.map((it) => (
                     <li key={it} className="flex items-center gap-2">
-                      <span className={`size-1.5 rounded-full ${dark ? "bg-yellow" : "bg-ink"}`} />
+                      <span className={`size-1.5 rounded-full ${dark ? "bg-white" : "bg-ink"}`} />
                       {it}
                     </li>
                   ))}

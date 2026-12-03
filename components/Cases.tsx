@@ -24,11 +24,11 @@ export function Cases() {
             className="group relative flex min-h-[280px] flex-col justify-between gap-8 bg-ink p-10 transition-colors duration-300 hover:bg-ink-2 sm:p-12"
           >
             <div>
-              <p className="text-sm uppercase tracking-[0.12em] text-sky">{c.tag}</p>
+              <p className="text-sm uppercase tracking-[0.12em] text-[#60a5fa]">{c.tag}</p>
               <h3 className="mt-3 text-[1.9rem] font-medium leading-tight tracking-[-0.04em]">{c.client}</h3>
               <p className="mt-4 text-[1.05rem] leading-snug text-white/70">{c.text}</p>
             </div>
-            <span className="inline-flex items-center gap-3 text-yellow">
+            <span className="inline-flex items-center gap-3 text-white">
               View case
               <ArrowUpRight size={20} className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
             </span>

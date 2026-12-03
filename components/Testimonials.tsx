@@ -29,12 +29,12 @@ export function Testimonials() {
               exit={{ opacity: 0, x: -40 }}
               transition={{ duration: 0.4 }}
             >
-              <div className="relative rounded-[45px] border border-yellow px-8 py-10 sm:px-14 sm:py-12">
+              <div className="relative rounded-[45px] border border-blue px-8 py-10 sm:px-14 sm:py-12">
                 <blockquote className="text-[1.2rem] leading-[1.5] sm:text-[1.45rem]">“{t.quote}”</blockquote>
-                <span className="absolute -bottom-[13px] left-16 size-6 rotate-45 border-b border-r border-yellow bg-ink" />
+                <span className="absolute -bottom-[13px] left-16 size-6 rotate-45 border-b border-r border-blue bg-ink" />
               </div>
               <figcaption className="ml-10 mt-10 sm:ml-20">
-                <b className="block text-xl font-medium text-yellow">{t.name}</b>
+                <b className="block text-xl font-medium text-[#60a5fa]">{t.name}</b>
                 <span className="text-white/80">{t.role}</span>
               </figcaption>
             </motion.figure>

@@ -23,7 +23,7 @@ export function Footer() {
           </nav>
           <div className="flex gap-3">
             {social.map((s) => (
-              <a key={s.label} href="#" aria-label={s.label} className="grid size-10 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-yellow">
+              <a key={s.label} href="#" aria-label={s.label} className="grid size-10 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-blue hover:text-white">
                 <svg viewBox="0 0 24 24" className="size-5" fill="currentColor"><path d={s.d} /></svg>
               </a>
             ))}
@@ -39,7 +39,7 @@ export function Footer() {
           </div>
           <form className="flex flex-col gap-5 rounded-[14px] bg-ink-2 px-6 py-10 sm:flex-row sm:px-10 sm:py-14" onSubmit={(e) => e.preventDefault()} aria-label="Newsletter">
             <input type="email" placeholder="Email" aria-label="Email" className="flex-1 rounded-[14px] border border-white bg-transparent px-6 py-5 text-lg text-white placeholder:text-white/60 outline-none focus:border-yellow" />
-            <button type="submit" className="rounded-[14px] bg-yellow px-8 py-5 text-lg text-ink transition-colors hover:bg-white">Subscribe to news</button>
+            <button type="submit" className="rounded-[14px] bg-blue px-8 py-5 text-lg text-white transition-colors hover:bg-white hover:text-ink">Subscribe to news</button>
           </form>
         </div>
 

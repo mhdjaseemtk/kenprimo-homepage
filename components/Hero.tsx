@@ -103,11 +103,11 @@ export function Hero() {
           { k: "#1", v: "Digital Marketing Agency", s: "Ranked by DesignRush" },
           { k: "5", v: "Countries, one team", s: "India · UAE · Malaysia · Singapore · UK" },
         ].map((p, i) => (
-          <li key={p.v} className={`brut flex items-center gap-5 !rounded-[28px] px-6 py-5 ${i === 0 ? "bg-yellow" : i === 1 ? "bg-gray" : "bg-ink text-white"}`}>
+          <li key={p.v} className={`brut flex items-center gap-5 !rounded-[28px] px-6 py-5 ${i === 0 ? "bg-blue text-white" : i === 1 ? "bg-gray" : "bg-ink text-white"}`}>
             <span className="text-[2.6rem] font-medium leading-none tracking-[-0.05em]">{p.k}</span>
             <span className="leading-tight">
               <b className="block font-medium">{p.v}</b>
-              <small className={`text-sm ${i === 2 ? "text-white/70" : "text-ink/70"}`}>{p.s}</small>
+              <small className={`text-sm ${i !== 1 ? "text-white/75" : "text-ink/70"}`}>{p.s}</small>
             </span>
           </li>
         ))}
