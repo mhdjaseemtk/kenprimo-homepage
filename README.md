@@ -3,6 +3,8 @@
 Phase 1 Web Designer test: a modern, clean, professional homepage concept for kenprimo.com, built with the current site's content and the colours of the Kenprimo logo mark.
 
 ## View it
+**Live:** https://mhdjaseemtk.github.io/kenprimo-homepage/
+
 Open `index.html` in any browser (no build step). Fully responsive: desktop, tablet and mobile.
 
 Screenshots for review are in `screenshots/` (desktop and mobile, full page and first screen).
