@@ -1,63 +1,85 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { steps } from "@/lib/kenprimo";
-import { Section, SectionTitle, easeOut } from "./ui";
+import { Button, Section, easeOut } from "./ui";
 
-/* Positivus-style accordion for the Kenweb 360 working process */
+/* Dark timeline band for the Kenweb 360 growth process */
 export function Process() {
-  const [open, setOpen] = useState<number>(0);
-
   return (
     <Section id="kenweb">
-      <SectionTitle title="Kenweb 360">
-        Our step-by-step growth process: brand, website and marketing working together, so every rupee and dirham pulls in the same direction.
-      </SectionTitle>
+      <div className="relative overflow-hidden rounded-[45px] bg-ink px-6 py-14 text-white sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+        {/* soft blue glow */}
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full bg-blue/30 blur-[120px]" />
 
-      <div className="grid gap-6 sm:gap-7">
-        {steps.map((step, i) => {
-          const on = open === i;
-          return (
-            <motion.div
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.55, ease: easeOut }}
+          className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end"
+        >
+          <div>
+            <h2 className="tag text-[2.2rem] font-medium leading-tight sm:text-[2.6rem]">Kenweb 360</h2>
+            <p className="mt-6 max-w-[560px] text-[1.05rem] leading-snug text-white/75 sm:text-lg">
+              Our step-by-step growth process: brand, website and marketing working together, so every rupee and dirham pulls in the same direction.
+            </p>
+          </div>
+          <div className="flex items-center gap-5">
+            <span className="text-[4.5rem] font-medium leading-none tracking-[-0.06em] text-white sm:text-[6rem]">
+              360<span className="text-blue">°</span>
+            </span>
+            <span className="max-w-[9ch] text-sm uppercase leading-tight tracking-[0.14em] text-white/60">One team, every channel</span>
+          </div>
+        </motion.div>
+
+        <ol className="relative mt-14 grid gap-10 lg:mt-20 lg:grid-cols-6 lg:gap-6">
+          {/* connecting line: vertical on mobile, horizontal on desktop */}
+          <motion.span
+            aria-hidden
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 1.4, ease: easeOut }}
+            className="absolute left-0 right-0 top-[27px] hidden h-px origin-left bg-white/25 lg:block"
+          />
+          <span aria-hidden className="absolute bottom-0 left-[27px] top-0 w-px bg-white/20 lg:hidden" />
+
+          {steps.map((step, i) => (
+            <motion.li
               key={step.title}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.45, delay: i * 0.05, ease: easeOut }}
-              className={`brut overflow-hidden transition-colors duration-500 ${on ? "bg-blue text-white" : "bg-gray"}`}
+              transition={{ duration: 0.5, delay: 0.15 + i * 0.1, ease: easeOut }}
+              className="group relative grid grid-cols-[56px_1fr] gap-x-5 lg:block"
             >
-              <button
-                type="button"
-                onClick={() => setOpen(on ? -1 : i)}
-                aria-expanded={on}
-                className="flex w-full items-center justify-between gap-6 px-7 py-7 text-left sm:px-[60px] sm:py-10"
+              <span
+                className={`relative z-10 grid size-14 place-items-center rounded-full border text-lg font-medium transition-colors duration-300 ${
+                  i === 0
+                    ? "border-blue bg-blue text-white"
+                    : "border-white/30 bg-ink text-white group-hover:border-blue group-hover:bg-blue"
+                }`}
               >
-                <span className="flex items-center gap-5 sm:gap-7">
-                  <span className="text-[2.6rem] font-medium leading-none tracking-[-0.04em] sm:text-[3.75rem]">0{i + 1}</span>
-                  <span className="text-[1.3rem] font-medium leading-tight sm:text-[1.875rem]">{step.title}</span>
-                </span>
-                <span className="relative grid size-[44px] shrink-0 place-items-center rounded-full border border-ink bg-gray sm:size-[58px]">
-                  <span className="absolute h-[4px] w-5 rounded bg-ink sm:w-7" />
-                  <motion.span animate={{ scaleY: on ? 0 : 1 }} className="absolute h-5 w-[4px] rounded bg-ink sm:h-7" />
-                </span>
-              </button>
-              <AnimatePresence initial={false}>
-                {on ? (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.35, ease: easeOut }}
-                  >
-                    <div className="mx-7 border-t border-white/60 sm:mx-[60px]" />
-                    <p className="px-7 pb-8 pt-6 text-[1.05rem] leading-snug sm:px-[60px] sm:pb-12 sm:text-lg">{step.text}</p>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="lg:mt-7">
+                <h3 className="text-[1.35rem] font-medium leading-tight tracking-[-0.03em]">{step.title}</h3>
+                <p className="mt-3 text-[0.98rem] leading-snug text-white/65 transition-colors duration-300 group-hover:text-white/90">{step.text}</p>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
+
+        <div className="relative mt-14 flex flex-col items-start justify-between gap-6 border-t border-white/15 pt-10 sm:flex-row sm:items-center">
+          <p className="max-w-[520px] text-[1.15rem] leading-snug text-white/80">
+            Start with a free consultation. We&apos;ll map your Kenweb 360 roadmap in the first call.
+          </p>
+          <Button href="#contact" variant="light">
+            Book a free consultation <ArrowUpRight size={20} />
+          </Button>
+        </div>
       </div>
     </Section>
   );

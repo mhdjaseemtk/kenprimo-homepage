@@ -1,72 +1,78 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Factory, HeartPulse, Plane, ShoppingBag, Truck, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { industries } from "@/lib/kenprimo";
 import { Section, SectionTitle, easeOut } from "./ui";
 
-/* Vebzee-style interactive list, used for the industries Kenprimo serves */
-export function Pillars() {
-  const [active, setActive] = useState<number | null>(0);
+const icons: Record<string, LucideIcon> = {
+  "Food & Beverage": UtensilsCrossed,
+  Health: HeartPulse,
+  Manufacturing: Factory,
+  Travel: Plane,
+  Logistics: Truck,
+  "Retail & Shops": ShoppingBag,
+};
 
+/* Bento-style tile grid for the industries Kenprimo serves */
+export function Pillars() {
   return (
     <Section id="industries">
       <SectionTitle title="Industries">
         Marketing that speaks your industry&apos;s language. We help clients find their ideal customers and build a strong online presence.
       </SectionTitle>
 
-      <div className="border-b border-ink/15" onMouseLeave={() => setActive(null)}>
-        {industries.map((item, index) => {
-          const on = active === index;
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {industries.map((item, i) => {
+          const Icon = icons[item.title] ?? ShoppingBag;
+          const dark = i === 0 || i === 4;
           return (
-            <motion.article
+            <motion.a
               key={item.title}
-              onMouseEnter={() => setActive(index)}
-              onClick={() => setActive((c) => (c === index ? null : index))}
-              initial={{ opacity: 0, y: 26 }}
+              href="#contact"
+              initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              layout
-              transition={{ duration: 0.45, delay: 0.06 + index * 0.06, ease: easeOut }}
-              className={`cursor-pointer border-t border-ink/15 px-3 py-5 sm:px-6 sm:py-6 lg:py-7 ${on ? "rounded-[20px] bg-blue text-white lg:px-8" : "lg:px-0"}`}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: easeOut }}
+              className={`group relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[32px] p-8 transition-colors duration-500 sm:p-9 ${
+                dark ? "bg-ink text-white hover:bg-blue" : "bg-gray text-ink hover:bg-blue hover:text-white"
+              }`}
             >
-              <div className="flex items-center justify-between gap-6">
-                <div className="grid min-w-0 flex-1 grid-cols-[52px_minmax(0,1fr)] items-center gap-x-4 sm:grid-cols-[80px_minmax(0,1fr)] lg:grid-cols-[110px_minmax(0,1fr)]">
-                  <p className="text-[1.9rem] leading-none tracking-[-0.04em]">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="text-[clamp(1.9rem,4.6vw,4.4rem)] font-medium leading-[0.95] tracking-[-0.06em]">{item.title}</h3>
-                </div>
-                <AnimatePresence initial={false} mode="wait">
-                  {on ? (
-                    <motion.p
-                      key="d"
-                      initial={{ opacity: 0, x: 22 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 18 }}
-                      transition={{ duration: 0.28, ease: easeOut }}
-                      className="hidden max-w-[42ch] text-[1.2rem] leading-[1.3] text-white/95 lg:block"
-                    >
-                      {item.detail}
-                    </motion.p>
-                  ) : (
-                    <motion.span key="p" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[3rem] leading-none" aria-hidden="true">
-                      +
-                    </motion.span>
-                  )}
-                </AnimatePresence>
+              {/* big outline icon in the corner */}
+              <Icon
+                aria-hidden
+                strokeWidth={1}
+                className={`pointer-events-none absolute -bottom-8 -right-8 size-44 transition-transform duration-700 group-hover:-rotate-12 group-hover:scale-110 ${
+                  dark ? "text-white/10" : "text-ink/[0.06] group-hover:text-white/15"
+                }`}
+              />
+              <div className="flex items-start justify-between gap-4">
+                <span
+                  className={`grid size-14 place-items-center rounded-2xl transition-colors duration-500 ${
+                    dark ? "bg-blue text-white group-hover:bg-white group-hover:text-blue" : "bg-white text-blue"
+                  }`}
+                >
+                  <Icon size={26} strokeWidth={1.8} />
+                </span>
+                <span className="text-sm font-medium opacity-50">{String(i + 1).padStart(2, "0")}</span>
               </div>
-              <AnimatePresence initial={false}>
-                {on ? (
-                  <motion.p
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="mt-4 max-w-[60ch] text-[1.08rem] leading-[1.35] text-white/90 lg:hidden"
+              <div className="relative">
+                <h3 className="text-[1.9rem] font-medium leading-tight tracking-[-0.04em]">{item.title}</h3>
+                <p className={`mt-3 max-w-[34ch] text-[1.02rem] leading-snug ${dark ? "text-white/70" : "text-ink/70"} group-hover:text-white/90`}>
+                  {item.detail}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-3 text-[1.02rem] font-medium">
+                  <span
+                    className={`grid size-[41px] place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${
+                      dark ? "bg-white text-ink" : "bg-ink text-white group-hover:bg-white group-hover:text-blue"
+                    }`}
                   >
-                    {item.detail}
-                  </motion.p>
-                ) : null}
-              </AnimatePresence>
-            </motion.article>
+                    <ArrowUpRight size={22} strokeWidth={2.4} />
+                  </span>
+                  Let&apos;s talk
+                </span>
+              </div>
+            </motion.a>
           );
         })}
       </div>
