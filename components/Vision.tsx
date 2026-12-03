@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { pillars } from "@/lib/kenprimo";
 import { easeOut } from "./ui";
 
-const accents = ["bg-leaf", "bg-blue", "bg-red"];
+const accents = ["bg-blue", "bg-blue", "bg-blue"];
 
 export function Vision() {
   return (

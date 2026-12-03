@@ -19,7 +19,7 @@ export function Hero() {
             transition={{ duration: 0.5 }}
             className="mb-8 inline-flex items-center gap-3 rounded-full border border-ink px-4 py-2 text-sm uppercase tracking-[0.12em]"
           >
-            <span className="size-2 rounded-full bg-leaf shadow-[0_0_0_4px_rgba(113,173,67,0.25)]" />
+            <span className="size-2 rounded-full bg-blue shadow-[0_0_0_4px_rgba(37,99,235,0.25)]" />
             Brand · Digital · Marketing
           </motion.p>
 
