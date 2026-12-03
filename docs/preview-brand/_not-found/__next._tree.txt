@@ -1,0 +1,2 @@
+:HL["/kenprimo-homepage/preview-brand/_next/static/chunks/0m09te~8y16_y.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"_fPhYDwWavb9Cd0oyG3Ta"}
