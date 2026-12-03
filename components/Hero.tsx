@@ -24,22 +24,22 @@ export function Hero() {
           </motion.p>
 
           {/* Desktop: Vebzee-style animated three-line headline */}
-          <div className="hidden lg:block">
-            <motion.h1 initial={{ opacity: 0, x: -90 }} animate={{ opacity: 1, x: 0 }} transition={t} className={big}>
+          <h1 className="hidden lg:block">
+            <motion.span initial={{ opacity: 0, x: -90 }} animate={{ opacity: 1, x: 0 }} transition={t} className={`${big} block`}>
               Your partner in
-            </motion.h1>
-            <div className="mt-3 flex items-center gap-5">
-              <motion.div
+            </motion.span>{" "}
+            <span className="mt-3 flex items-center gap-5">
+              <motion.span
                 initial={{ opacity: 0, x: -110, rotate: -210 }}
                 animate={{ opacity: 1, x: 0, rotate: 0 }}
                 transition={{ ...t, delay: 0.12 }}
                 className="shrink-0"
               >
                 <Mark className="h-[5.6rem] w-auto" />
-              </motion.div>
+              </motion.span>
               <motion.span initial={{ opacity: 0, x: -70 }} animate={{ opacity: 1, x: 0 }} transition={{ ...t, delay: 0.2 }} className={big}>
                 all things
-              </motion.span>
+              </motion.span>{" "}
               <span className="inline-flex overflow-hidden rounded-[14px]">
                 <motion.span
                   initial={{ y: "100%" }}
@@ -50,11 +50,13 @@ export function Hero() {
                   digital.
                 </motion.span>
               </span>
-            </div>
-          </div>
+            </span>
+          </h1>
 
           {/* Mobile headline */}
-          <motion.h1
+          <motion.div
+            role="heading"
+            aria-level={1}
             initial={{ opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0 }}
             transition={t}
@@ -65,7 +67,7 @@ export function Hero() {
               <Mark className="h-[0.85em] w-auto" /> in all things
             </span>
             <span className="mt-2 inline-block rounded-[12px] bg-blue px-3 pb-1 text-white">digital.</span>
-          </motion.h1>
+          </motion.div>
         </div>
 
         <motion.div

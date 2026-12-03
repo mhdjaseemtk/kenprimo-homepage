@@ -10,11 +10,11 @@ export const contact = {
 };
 
 export const nav = [
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Our Clients" },
-  { href: "#industries", label: "Industries" },
-  { href: "#kenweb", label: "Kenweb 360" },
   { href: "#company", label: "Company" },
+  { href: "#services", label: "Services" },
+  { href: "#industries", label: "Industries" },
+  { href: "#work", label: "Our Clients" },
+  { href: "#kenweb", label: "Kenweb 360" },
   { href: "#contact", label: "Contact" },
 ];
 

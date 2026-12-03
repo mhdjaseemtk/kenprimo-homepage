@@ -21,7 +21,7 @@ export function Proposal() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <Button href="#contact">Get your free proposal</Button>
-            <a href={contact.whatsapp} className="text-lg underline decoration-yellow decoration-[3px] underline-offset-4">or call {contact.phone}</a>
+            <a href={contact.phoneHref} className="text-lg underline decoration-yellow decoration-[3px] underline-offset-4">or call {contact.phone}</a>
           </div>
         </div>
         <img src={asset("/illustrations/proposal-pic.png")} alt="" aria-hidden="true" className="absolute -top-8 right-16 xl:right-24 hidden h-[calc(100%+64px)] w-auto lg:block" />
