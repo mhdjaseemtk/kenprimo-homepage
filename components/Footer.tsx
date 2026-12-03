@@ -13,7 +13,7 @@ export function Footer() {
   const [subscribed, setSubscribed] = useState(false);
   return (
     <footer className="px-4 sm:px-8 lg:px-16">
-      <div className="mx-auto mt-10 max-w-[1320px] rounded-t-[45px] bg-ink px-6 pb-10 pt-14 text-white sm:px-[60px]">
+      <div className="mx-auto mt-10 max-w-[1320px] rounded-t-[45px] bg-ink px-5 pb-10 pt-14 text-white sm:px-[60px]">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
           <img src={asset("/logo-light.svg")} alt="KENPRIMO" width={150} height={72} className="h-auto w-[140px]" />
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-[1.05rem] underline-offset-4" aria-label="Footer">
@@ -32,15 +32,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
-          <div className="grid gap-4 text-white/85">
+        <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center">
+          <div className="grid min-w-0 gap-4 break-words text-white/85">
             <span className="tag text-lg font-medium">Contact us:</span>
             <p>Email: <a href={`mailto:${contact.email}`} className="hover:text-white hover:underline">{contact.email}</a></p>
             <p>Phone: <a href={contact.phoneHref} className="hover:text-white hover:underline">{contact.phone}</a></p>
             <p>Address: {contact.address}</p>
           </div>
-          <form className="flex flex-col gap-5 rounded-[14px] bg-ink-2 px-6 py-10 sm:flex-row sm:px-10 sm:py-14" onSubmit={(e) => { e.preventDefault(); setSubscribed(true); }} aria-label="Newsletter">
-            <input type="email" required placeholder="Email" aria-label="Email" className="flex-1 rounded-[14px] border border-white bg-transparent px-6 py-5 text-lg text-white placeholder:text-white/60 outline-none focus:border-yellow" />
+          <form className="flex min-w-0 flex-col gap-5 rounded-[14px] bg-ink-2 px-5 py-8 sm:flex-row sm:px-10 sm:py-14" onSubmit={(e) => { e.preventDefault(); setSubscribed(true); }} aria-label="Newsletter">
+            <input type="email" required placeholder="Email" aria-label="Email" className="w-full min-w-0 flex-1 rounded-[14px] border border-white bg-transparent px-6 py-5 text-lg text-white placeholder:text-white/60 outline-none focus:border-yellow" />
             <button type="submit" className="rounded-[14px] bg-blue px-8 py-5 text-lg text-white transition-colors hover:bg-white hover:text-ink">{subscribed ? "Subscribed ✓" : "Subscribe to news"}</button>
           </form>
         </div>
