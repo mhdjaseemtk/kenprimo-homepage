@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { cases } from "@/lib/kenprimo";
 import { Button, Section, SectionTitle, easeOut } from "./ui";
+import { asset } from "@/lib/kenprimo";
 
 export function Cases() {
   return (
@@ -26,7 +27,7 @@ export function Cases() {
             >
               <a
                 href="#contact"
-                className="group relative isolate grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 overflow-hidden px-2 py-8 transition-colors duration-300 hover:text-white sm:px-6 lg:grid-cols-[72px_minmax(0,1.15fr)_minmax(0,1fr)_auto] lg:gap-x-10 lg:py-10"
+                className="group relative isolate grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-4 overflow-hidden px-2 py-8 transition-colors duration-300 hover:text-white sm:px-6 lg:grid-cols-[48px_200px_minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:gap-x-8 lg:py-8"
               >
                 {/* blue fill that slides up on hover */}
                 <span
@@ -37,8 +38,17 @@ export function Cases() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
+                <div className="col-span-2 aspect-[16/9] overflow-hidden rounded-[20px] bg-ink lg:col-span-1 lg:aspect-[3/2]">
+                  <img
+                    src={asset(c.img)}
+                    alt={`${c.client} project`}
+                    loading="lazy"
+                    className="size-full object-cover grayscale-[35%] transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:grayscale-0"
+                  />
+                </div>
+
                 <div className="min-w-0">
-                  <h3 className="text-[2rem] font-medium leading-[1.05] tracking-[-0.045em] sm:text-[2.6rem] lg:text-[3.1rem]">
+                  <h3 className="text-[2rem] font-medium leading-[1.05] tracking-[-0.045em] sm:text-[2.5rem] lg:text-[2.6rem]">
                     {c.client}
                   </h3>
                   <p className="mt-3 flex flex-wrap gap-2 text-sm">
@@ -51,7 +61,7 @@ export function Cases() {
                   {c.text}
                 </p>
 
-                <span className="col-start-2 row-start-1 grid size-14 place-items-center rounded-full border border-ink transition-all duration-300 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-blue lg:col-start-4">
+                <span className="col-start-2 row-start-2 grid size-14 place-items-center rounded-full border border-ink transition-all duration-300 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-blue lg:col-start-5 lg:row-start-1">
                   <ArrowUpRight size={24} strokeWidth={2} />
                 </span>
               </a>

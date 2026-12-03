@@ -77,12 +77,12 @@ export const industries = [
 ];
 
 export const cases = [
-  { client: "Porsche", tag: "Automotive · Germany", text: "Digital support for one of the most successful sports car manufacturers in the world." },
-  { client: "Alizz Bank", tag: "Banking · Oman", text: "Brand and digital work for one of the first dedicated Islamic banks in Oman." },
-  { client: "Saj Hotels & Resorts", tag: "Hospitality · Kerala", text: "Online presence for a 5-star luxury resort and hotel group in God’s Own Country." },
-  { client: "LG", tag: "Electronics · Global", text: "Campaigns for a leader in consumer electronics, home appliances and mobile." },
-  { client: "FamilyFIRST Medical Center", tag: "Healthcare · Dubai", text: "Digital marketing for pediatric, obstetric and general medical care in Dubai." },
-  { client: "Sultan Bin Zayed Centre", tag: "Culture · Abu Dhabi", text: "Digital presence for a centre promoting cultural awareness and national identity since 2003." },
+  { img: "/clients/porsche.webp", client: "Porsche", tag: "Automotive · Germany", text: "Digital support for one of the most successful sports car manufacturers in the world." },
+  { img: "/clients/alizz.webp", client: "Alizz Bank", tag: "Banking · Oman", text: "Brand and digital work for one of the first dedicated Islamic banks in Oman." },
+  { img: "/clients/saj.webp", client: "Saj Hotels & Resorts", tag: "Hospitality · Kerala", text: "Online presence for a 5-star luxury resort and hotel group in God’s Own Country." },
+  { img: "/clients/lg.webp", client: "LG", tag: "Electronics · Global", text: "Campaigns for a leader in consumer electronics, home appliances and mobile." },
+  { img: "/clients/familyfirst.webp", client: "FamilyFIRST Medical Center", tag: "Healthcare · Dubai", text: "Digital marketing for pediatric, obstetric and general medical care in Dubai." },
+  { img: "/clients/sbzc.webp", client: "Sultan Bin Zayed Centre", tag: "Culture · Abu Dhabi", text: "Digital presence for a centre promoting cultural awareness and national identity since 2003." },
 ];
 
 export const steps = [
