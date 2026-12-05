@@ -1,32 +1,45 @@
-# KENPRIMO — Homepage redesign
+# KENPRIMO: Homepage (Phase 2)
 
-Phase 1 Web Designer test: a modern, clean, professional homepage concept for kenprimo.com, filled with Kenprimo's real content and styled with a Vebzee-inspired black, white and blue palette.
+A fully responsive homepage for [kenprimo.com](https://kenprimo.com), built for the Phase 2 Web Designer assessment.
 
-**Live:** https://mhdjaseemtk.github.io/kenprimo-homepage/
+**Live demo:** https://mhdjaseemtk.github.io/kenprimo-homepage/
 
-## Review files
-- `Kenprimo-Homepage-desktop.pdf`, `Kenprimo-Homepage-mobile.pdf` — full-page design exports
-- `screenshots/` — desktop and mobile PNGs
+## Built with
 
-## Design
-Built by combining two open-source starting points and redesigning them for Kenprimo:
-- **Vebzee** (Next.js + Framer Motion): animated editorial hero, interactive hover list (used for Industries), "Who we are" block and FAQ.
-- **Positivus** (Astro theme): neo-brutalist cards with offset shadows, highlighted section tags, the Kenweb 360 process accordion, dark client and testimonial blocks, contact form and footer, and the line illustrations (recoloured).
+| Requirement | Where it's used |
+|---|---|
+| **HTML5** | `index.html`: semantic sections (`header`, `main`, `section`, `footer`), one `h1`, labelled forms and buttons |
+| **CSS3** | `css/style.css`: custom properties, Grid, Flexbox, keyframe animations (marquee, hero, float) |
+| **JavaScript + jQuery 3.7.1** | `js/main.js`: sticky header state, active nav link, scroll reveal, Industries slider, Kenweb 360 step wheel, testimonials slider, form validation, newsletter and back-to-top |
+| **Bootstrap 5.3.3** | Grid (`row`/`col-*`), responsive navbar, offcanvas mobile menu, accordion FAQ, form controls and validation states, display utilities |
+| **Media queries** | Breakpoints at 1399px, 991px, 767px and 575px, plus `prefers-reduced-motion` |
 
-Palette (Vebzee-inspired): black `#0A0A0A`, white, and blue `#2563EB` as the single accent, with the Kenprimo logo colours kept in the mark. Type: Space Grotesk.
+No Tailwind CSS, no frameworks and no build step. Open `index.html` in a browser, or serve the folder with any static server.
 
-Sections: hero, client marquee, who we are (Brand / Digital / Marketing), services, industries, proposal CTA, clients and case studies, Kenweb 360 process, testimonials, FAQ, contact with five global offices, footer.
+## Structure
 
-## Run locally
-```bash
-npm install
-npm run dev        # http://localhost:3000/kenprimo-homepage
-npx next build     # static export in out/ (copied to docs/ for GitHub Pages)
+```
+index.html
+css/style.css          custom styles and media queries
+js/main.js             jQuery interactions
+assets/
+  vendor/              bootstrap.min.css, bootstrap.bundle.min.js, jquery.min.js
+  fonts/               Space Grotesk (woff)
+  img/                 logo, illustrations, client project photos
 ```
 
-The first, hand-coded HTML/CSS version is kept in `legacy-v1/`.
+## Sections
+
+Header and mobile menu, hero, client marquee, Who we are, Services, Industries slider, proposal CTA, Our Clients, Kenweb 360 process wheel, testimonials, FAQ, contact form with five offices, and footer.
+
+## Run locally
+
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000
+```
 
 ## Credits
-- Positivus Astro theme by Manul Thanura — MIT License — https://github.com/manulthanura/Positivus (illustrations and fonts reused)
-- Vebzee by hafzism — https://github.com/hafzism/vebzee
-- Kenprimo logo and content © Kenprimo Techno Solutions, used for this design test.
+
+Content and client work are from kenprimo.com. The layout was inspired by the open-source Positivus (MIT) and Vebzee templates. The illustrations come from Positivus and were recoloured to the site's blue.
+
+The Phase 1 design submission is kept on the [`phase1-submission`](https://github.com/mhdjaseemtk/kenprimo-homepage/tree/phase1-submission) branch.
